@@ -17,7 +17,7 @@ Paste this into a Codex task:
 
 ```text
 Install the router from this public repository:
-https://github.com/duolahypercho/codex-router
+https://github.com/markgerrard/codex-router
 
 Follow AGENTS.md. Preserve my existing Codex models, profiles, settings, and
 ChatGPT login. Use only the provider authentication I choose, safely migrate
@@ -34,7 +34,7 @@ terminal prompt.
 macOS or Linux:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/duolahypercho/codex-router/main/install.sh \
+curl -fsSL https://raw.githubusercontent.com/markgerrard/codex-router/main/install.sh \
   | sh -s -- --target codex --guided
 ```
 
@@ -42,7 +42,7 @@ Windows PowerShell:
 
 ```powershell
 $installer = Join-Path $env:TEMP "codex-router-install.ps1"
-Invoke-WebRequest https://raw.githubusercontent.com/duolahypercho/codex-router/main/install.ps1 -OutFile $installer
+Invoke-WebRequest https://raw.githubusercontent.com/markgerrard/codex-router/main/install.ps1 -OutFile $installer
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installer -Target codex -Guided
 ```
 
@@ -811,6 +811,8 @@ packaging, and the platform behavior matrix.
 ./bin/model-router codex disable
 ./bin/model-router codex enable
 ./bin/model-router codex uninstall
+./bin/model-router codex uninstall --dry-run
+./bin/model-router codex uninstall --purge --yes
 ./bin/control vision-bridge status
 ```
 
@@ -821,10 +823,12 @@ consume paid quota:
 ./bin/model-router codex smoke-test --yes
 ```
 
-`disable` removes only the Codex integration and its current service.
-`uninstall` intentionally retains the checkout, logs, backups, internal keys,
-and provider credentials so routine removal cannot destroy authentication or
-recovery data.
+`disable` removes only the Codex integration and its current service. The normal
+`uninstall` also removes the tray service and app plus router-managed Codex agent
+definitions, while retaining the checkout, logs, backups, internal keys, and
+provider credentials. Use `--dry-run` to inspect the scope or the explicit
+`--purge --yes` form to delete router-owned state and its recovery backup. Codex's
+OpenAI login and credentials owned by provider CLIs are never removed.
 
 ## Updates and rollback
 

@@ -14,6 +14,16 @@ test("install.sh is valid POSIX shell", () => {
   assert.equal(result.status, 0, result.stderr);
 });
 
+test("the fork installs and updates from the reviewed repository", () => {
+  const expected = "https://github.com/markgerrard/codex-router.git";
+  const posix = readFileSync(path.join(root, "install.sh"), "utf8");
+  const windows = readFileSync(path.join(root, "install.ps1"), "utf8");
+  const updater = readFileSync(path.join(root, "src", "update.mjs"), "utf8");
+  assert.match(posix, new RegExp(expected.replaceAll(".", "\\.")));
+  assert.match(windows, new RegExp(expected.replaceAll(".", "\\.")));
+  assert.match(updater, new RegExp(expected.replaceAll(".", "\\.")));
+});
+
 test(
   "install.ps1 parses under powershell.exe",
   { skip: process.platform !== "win32" },

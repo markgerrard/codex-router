@@ -306,7 +306,8 @@ are preserved.
 
 ## Uninstall retained files
 
-This is intentional. `./bin/uninstall` removes only the active integration and
-background service. The state directory may contain credentials, logs, catalog
-caches, install history, and rollback snapshots. Inspect it manually before
-deleting anything.
+This is intentional. `./bin/uninstall` removes the active integration, router
+and tray services, managed tray app, and generated routed agents. The retained
+state directory may contain credentials, logs, catalog caches, install history,
+and rollback snapshots. Run `./bin/uninstall --dry-run` to inspect the removal
+scope or `./bin/uninstall --purge --yes` to delete router-owned retained state.

@@ -7,7 +7,4 @@ case "${MODEL_ROUTER_TARGET:-codex}" in
   codex) ;;
   *) echo "MODEL_ROUTER_TARGET must be codex." >&2; exit 2 ;;
 esac
-node src/config-manager.mjs disable
-node src/service.mjs uninstall
-echo "The Codex integration and background service were removed."
-echo "The repository, cached native catalog, logs, and provider credentials were retained."
+exec node src/uninstall.mjs "$@"
