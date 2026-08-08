@@ -375,16 +375,27 @@ function trimBlankEdges(lines) {
 
 function assignmentValue(line) {
   const raw = line.split("=").slice(1).join("=").trim();
-  if (raw.startsWith('"') && raw.endsWith('"')) {
-    try {
-      const parsed = JSON.parse(raw);
-      if (typeof parsed === "string") return parsed;
-    } catch {
-      // Preserve the previous best-effort behavior for malformed user config.
+  if (raw.startsWith('"')) {
+    let escaped = false;
+    for (let index = 1; index < raw.length; index += 1) {
+      const character = raw[index];
+      if (character === '"' && !escaped) {
+        try {
+          const parsed = JSON.parse(raw.slice(0, index + 1));
+          if (typeof parsed === "string") return parsed;
+        } catch {
+          break;
+        }
+      }
+      if (character === "\\" && !escaped) escaped = true;
+      else escaped = false;
     }
   }
-  if (raw.startsWith("'") && raw.endsWith("'")) return raw.slice(1, -1);
-  return raw.replace(/^(["'])|(["'])$/g, "");
+  if (raw.startsWith("'")) {
+    const closingQuote = raw.indexOf("'", 1);
+    if (closingQuote !== -1) return raw.slice(1, closingQuote);
+  }
+  return raw.replace(/\s+#.*$/, "").replace(/^(\s*["'])|(["']\s*)$/g, "").trim();
 }
 
 function rootValue(lines, key) {

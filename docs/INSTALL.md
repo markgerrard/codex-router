@@ -29,7 +29,7 @@ the same command.
 
 ```text
 Install Codex Router from:
-https://github.com/duolahypercho/codex-router
+https://github.com/markgerrard/codex-router
 
 Follow AGENTS.md. Preserve all of my existing Codex settings and ChatGPT login.
 Use only the provider authentication I choose, safely migrate recognized older
@@ -45,27 +45,27 @@ definition stores the checkout's absolute path.
 macOS or Linux:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/duolahypercho/codex-router/main/install.sh | sh -s -- --guided
+curl -fsSL https://raw.githubusercontent.com/markgerrard/codex-router/main/install.sh | sh -s -- --guided
 ```
 
 Windows PowerShell:
 
 ```powershell
 $installer = Join-Path $env:TEMP "codex-router-install.ps1"
-Invoke-WebRequest https://raw.githubusercontent.com/duolahypercho/codex-router/main/install.ps1 -OutFile $installer
+Invoke-WebRequest https://raw.githubusercontent.com/markgerrard/codex-router/main/install.ps1 -OutFile $installer
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $installer -Guided
 ```
 
 Clone-and-review installation is also supported:
 
 ```sh
-git clone https://github.com/duolahypercho/codex-router.git
+git clone https://github.com/markgerrard/codex-router.git
 cd codex-router
 ./install.sh --guided
 ```
 
 ```powershell
-git clone https://github.com/duolahypercho/codex-router.git
+git clone https://github.com/markgerrard/codex-router.git
 Set-Location codex-router
 ./install.ps1 -Guided
 ```
@@ -301,6 +301,8 @@ instead. Release pages provide SHA-256 checksums and provenance attestations.
 ./bin/disable
 ./bin/enable
 ./bin/uninstall
+./bin/uninstall --dry-run
+./bin/uninstall --purge --yes
 ```
 
 Windows:
@@ -309,9 +311,19 @@ Windows:
 ./codex-router.ps1 disable
 ./codex-router.ps1 enable
 ./codex-router.ps1 uninstall
+./codex-router.ps1 uninstall --dry-run
+./codex-router.ps1 uninstall --purge --yes
 ```
 
-Uninstall removes the marked integration config and current background service.
-It intentionally retains the checkout, native catalog cache, logs, backups,
-migration snapshots, internal key, and provider credentials. This prevents a
-routine uninstall from silently destroying authentication or recovery data.
+Uninstall restores the native Codex configuration, stops and removes both the
+router and tray services, removes recognized tray app bundles, and deletes only
+Codex agent definitions carrying the Codex Router ownership marker. It retains
+the checkout, state, logs, recovery backup, and provider credentials by default.
+
+`--dry-run` prints the removal scope without changing anything. The explicit
+`--purge --yes` form additionally deletes the router-owned state directory,
+including cached catalogs, logs, migration snapshots, internal keys, and API
+credentials stored by the router, plus the pre-router config backup. It does not
+delete Codex's OpenAI login, credentials owned by provider CLIs, Keychain items,
+or the source checkout. Custom state directories are purged only when their
+install manifest proves that the current checkout owns them.

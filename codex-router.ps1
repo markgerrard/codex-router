@@ -40,8 +40,7 @@ switch ($Command) {
     Invoke-RouterNode "src\service.mjs" @("uninstall")
   }
   "uninstall" {
-    Invoke-RouterNode "src\config-manager.mjs" @("disable")
-    Invoke-RouterNode "src\service.mjs" @("uninstall")
+    Invoke-RouterNode "src\uninstall.mjs" $Arguments
   }
   "update" {
     # `update check` stays a read-only comparison; a bare `update` installs.
